@@ -22,7 +22,6 @@ export default function Home() {
               <a className="hero-button hero-button-secondary" href="#experiencia">Conocer el lugar</a>
             </div>
           </div>
-          <a className="hero-scroll" href="#experiencia" aria-label="Conocer la experiencia Yemaya"><span /></a>
         </section>
 
         <section className="tradicion home-experience" id="experiencia">
