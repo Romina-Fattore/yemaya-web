@@ -59,6 +59,7 @@ export default function SiteMap({ showBackLink = false }) {
         <h2 className="section-title">Elegí tu lugar en Yemaya</h2>
         <p className="section-intro">Encontrá tu carpa o sombrilla y consultanos disponibilidad.</p>
         <div className="site-map-wrap">
+          <div className="site-map-scroll">
           <svg className="site-map is-interactive" viewBox="0 0 800 1100" role="img" aria-labelledby="map-title map-description">
             <title id="map-title">Croquis de carpas y sombrillas de Yemaya Club de Mar</title>
             <desc id="map-description">Distribución numerada de 99 carpas y 22 sombrillas, con acceso central y referencias hacia Mar del Plata y Miramar.</desc>
@@ -72,6 +73,7 @@ export default function SiteMap({ showBackLink = false }) {
             </g>
             <g className="map-directions"><text x="28" y="1060">← a Mar del Plata</text><text x="400" y="1060">acceso al Balneario</text><text x="772" y="1060">a Miramar →</text></g>
           </svg>
+          </div>
           <div className="site-map-legend" aria-label="Estados de las unidades"><span><i className="legend-dot is-disponible"/>Libre</span><span><i className="legend-dot is-reservada"/>Reservada</span><span><i className="legend-dot is-ocupada"/>Ocupada</span></div>
           <p className="site-map-status" id="site-map-status" aria-live="polite">{message}</p>
           {consultationUrl && <div className="site-map-consult"><a className="cta" href={consultationUrl} target="_blank" rel="noopener noreferrer">Consultar {selected.type.toLowerCase()} {selected.number} por WhatsApp</a></div>}

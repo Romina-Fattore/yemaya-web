@@ -1,6 +1,7 @@
 import Footer from '../components/Footer';
 import Header from '../components/Header';
 import HeroVideo from '../components/HeroVideo';
+import ScrollEffects from '../components/ScrollEffects';
 import WeatherWidget from '../components/WeatherWidget';
 
 const whatsapp = 'https://wa.me/542291516920?text=Hola%2C%20quiero%20recibir%20informaci%C3%B3n%20sobre%20Yemaya%20Club%20de%20Mar%20y%20las%20reservas%20para%20la%20pr%C3%B3xima%20temporada.';
@@ -11,9 +12,6 @@ export default function Home() {
 
       <main>
         <section className="hero" id="inicio">
-          <div className="hero-intro" aria-hidden="true">
-            <img src="/assets/logo.jpeg" alt="" />
-          </div>
           <HeroVideo />
           <div className="hero-overlay" aria-hidden="true" />
           <div className="hero-content">
@@ -21,15 +19,57 @@ export default function Home() {
             <p>Donde cada verano comienza con el sonido del mar.</p>
             <div className="hero-actions">
               <a className="hero-button hero-button-primary" href={whatsapp} target="_blank" rel="noopener noreferrer">Reservar</a>
-              <a className="hero-button hero-button-secondary" href="/experiencia">Conocer el lugar</a>
+              <a className="hero-button hero-button-secondary" href="#experiencia">Conocer el lugar</a>
             </div>
           </div>
-          <a className="hero-scroll" href="/servicios" aria-label="Conocer los servicios"><span /></a>
+          <a className="hero-scroll" href="#experiencia" aria-label="Conocer la experiencia Yemaya"><span /></a>
+        </section>
+
+        <section className="tradicion home-experience" id="experiencia">
+          <div className="container">
+            <div className="eyebrow">La experiencia Yemaya</div>
+            <h2 className="section-title">La tradición de siempre, en una nueva etapa.</h2>
+            <p className="section-intro">Un lugar frente al mar para bajar el ritmo, compartir el día y volver a encontrarse cada verano.</p>
+            <div className="experience-grid">
+              <article className="experience-card"><h3>Tu lugar junto al mar</h3><p>Playa, descanso y todo lo necesario para disfrutar el día sin apuro.</p></article>
+              <article className="experience-card"><h3>Tiempo para compartir</h3><p>Almuerzos en familia, encuentros con amigos y momentos que se vuelven recuerdos.</p></article>
+              <article className="experience-card"><h3>Cada día, a tu manera</h3><p>Nadar, jugar al pádel, caminar por la playa o simplemente mirar el mar.</p></article>
+            </div>
+          </div>
+        </section>
+
+        <section className="home-summer">
+          <div className="container imagina">
+            <div className="imagina-photos"><img src="/assets/galeria-mar.jpeg" alt="Rincón de descanso frente a la playa y el mar" loading="lazy" decoding="async"/></div>
+            <div className="imagina-copy">
+              <div className="eyebrow">Imaginá tu verano</div>
+              <h2 className="section-title">Hay días que se disfrutan sin apuro.</h2>
+              <p>Llegar a la mañana. Dejar tus cosas. Caminar hasta el mar.</p>
+              <p>Un almuerzo en familia. Una tarde compartida. Una charla que se alarga.</p>
+              <p>Y al final del día, saber que mañana volvés.</p>
+              <a className="cta" href="/servicios">Conocer los servicios</a>
+            </div>
+          </div>
+        </section>
+
+        <section className="home-about" id="quienes">
+          <div className="container story">
+            <figure className="story-photo"><img src="/assets/entrada-yemaya-nueva.jpg" alt="Visualización de la renovación proyectada para la entrada de Yemaya Club de Mar" loading="lazy" decoding="async"/><figcaption>Visualización de la renovación proyectada</figcaption></figure>
+            <div className="story-card">
+              <div className="eyebrow">Quiénes somos</div>
+              <h2 className="section-title">Un nuevo capítulo junto al mar.</h2>
+              <p><strong>Somos Romina y Gastón, y estamos detrás de Yemaya Club de Mar.</strong></p>
+              <p>Llegamos a este proyecto con ganas de cuidar la esencia familiar de un balneario con historia y acompañarla con una nueva etapa.</p>
+              <p>Queremos que Yemaya sea ese lugar al que elegís volver cada verano, donde las familias se encuentran y los recuerdos se construyen temporada tras temporada.</p>
+              <p className="signature">Bienvenidos a Yemaya Club de Mar.<br/>Tu verano, tu lugar.</p>
+            </div>
+          </div>
         </section>
       </main>
 
       <Footer />
       <WeatherWidget />
+      <ScrollEffects />
     </>
   );
 }
