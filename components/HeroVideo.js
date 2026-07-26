@@ -5,23 +5,23 @@ import { useEffect, useRef, useState } from 'react';
 export default function HeroVideo() {
   const videoRef = useRef(null);
   const [isReady, setIsReady] = useState(false);
-  const [videoSource, setVideoSource] = useState(null);
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
     const mobileQuery = window.matchMedia('(max-width: 600px)');
-    const selectSource = () => {
+    const updateMode = () => {
       setIsReady(false);
-      setVideoSource(mobileQuery.matches ? '/assets/yemaya_portada_movil_web.mp4' : '/assets/yemaya_portada_escritorio_web.mp4');
+      setIsMobile(mobileQuery.matches);
     };
-    selectSource();
-    mobileQuery.addEventListener('change', selectSource);
-    return () => mobileQuery.removeEventListener('change', selectSource);
+    updateMode();
+    mobileQuery.addEventListener('change', updateMode);
+    return () => mobileQuery.removeEventListener('change', updateMode);
   }, []);
 
   useEffect(() => {
     const video = videoRef.current;
     const hero = video?.closest('.hero');
-    if (!video || !hero || !videoSource) return undefined;
+    if (!video || !hero || !isMobile) return undefined;
 
     const updatePlayback = (isVisible) => {
       if (isVisible && !document.hidden) {
@@ -45,9 +45,9 @@ export default function HeroVideo() {
       observer.disconnect();
       document.removeEventListener('visibilitychange', handleVisibility);
     };
-  }, [videoSource]);
+  }, [isMobile]);
 
-  return (
-    <video key={videoSource} ref={videoRef} className={`hero-video${isReady ? ' is-ready' : ''}`} src={videoSource || undefined} autoPlay muted loop playsInline preload="auto" onPlaying={() => setIsReady(true)} aria-hidden="true" />
-  );
+  if (!isMobile) return <div className="hero-desktop-poster" aria-hidden="true" />;
+
+  return <video ref={videoRef} className={`hero-video${isReady ? ' is-ready' : ''}`} src="/assets/yemaya_portada_movil_web.mp4" poster="/assets/yemaya_portada_poster.jpg" autoPlay muted loop playsInline preload="metadata" onLoadedData={() => setIsReady(true)} aria-hidden="true" />;
 }

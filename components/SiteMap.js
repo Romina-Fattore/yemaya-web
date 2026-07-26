@@ -41,10 +41,10 @@ function activate(event, callback) {
 }
 
 export default function SiteMap({ showBackLink = false }) {
-  const [message, setMessage] = useState('Seleccioná una carpa o sombrilla para consultar su estado.');
+  const [message, setMessage] = useState('Seleccioná una carpa o sombrilla para consultar disponibilidad.');
   const [selected, setSelected] = useState(null);
   const show = (type, number) => {
-    setMessage(`${type} ${number}: libre.`);
+    setMessage(`${type} ${number} — Consultar disponibilidad.`);
     setSelected({ type, number });
   };
   const consultationUrl = selected
@@ -56,25 +56,25 @@ export default function SiteMap({ showBackLink = false }) {
       <div className="container">
         {showBackLink && <Link className="map-back-link" href="/">← Volver a Yemaya</Link>}
         <div className="eyebrow">Croquis del balneario</div>
-        <h2 className="section-title">Elegí tu lugar en Yemaya</h2>
+        <h1 className="section-title">Elegí tu lugar <span className="map-title-break">en Yemaya</span></h1>
         <p className="section-intro">Encontrá tu carpa o sombrilla y consultanos disponibilidad.</p>
         <div className="site-map-wrap">
           <div className="site-map-scroll">
-          <svg className="site-map is-interactive" viewBox="0 0 800 1100" role="img" aria-labelledby="map-title map-description">
+          <svg className="site-map is-interactive" viewBox="0 0 800 1100" role="group" aria-labelledby="map-title map-description">
             <title id="map-title">Croquis de carpas y sombrillas de Yemaya Club de Mar</title>
             <desc id="map-description">Distribución numerada de 99 carpas y 22 sombrillas, con acceso central y referencias hacia Mar del Plata y Miramar.</desc>
             <defs><linearGradient id="sea-gradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0e466f"/><stop offset="1" stopColor="#7eafbf"/></linearGradient><g id="map-umbrella"><path className="umbrella-canopy" d="M-24 0Q0-25 24 0Q12-6 0 0Q-12-6-24 0Z"/><path className="umbrella-detail" d="M0-19V25M0 0l-8 25"/></g></defs>
             <rect className="map-sand" width="800" height="1100" rx="28"/><path className="map-sea" d="M0 0H800V122C725 109 665 139 588 122S439 136 361 121 210 140 135 123 55 131 0 120Z"/><path className="map-wave" d="M0 113C62 125 91 106 151 116s99 5 150-3 103 13 155 3 98 5 153 1 120-12 191 0"/><text className="map-sea-label" x="400" y="67">MAR</text>
             <g className="umbrellas" aria-label="Sombrillas 1 a 22">
-              {umbrellas.map(({ number, x, y, labelY }) => <g key={number} role="button" tabIndex="0" aria-label={`Sombrilla ${number}: disponible`} onClick={(event) => activate(event, () => show('Sombrilla', number))} onKeyDown={(event) => activate(event, () => show('Sombrilla', number))}><use href="#map-umbrella" transform={`translate(${x} ${y})`} className="is-disponible"/><text x={x} y={labelY} className="is-disponible">{number}</text></g>)}
+              {umbrellas.map(({ number, x, y, labelY }) => <g key={number} className="umbrella-control" role="button" tabIndex="0" aria-label={`Sombrilla ${number} — Consultar disponibilidad`} onClick={(event) => activate(event, () => show('Sombrilla', number))} onKeyDown={(event) => activate(event, () => show('Sombrilla', number))}><rect className="map-hit-area" x={x - 30} y={y - 24} width="60" height="64" rx="12"/><use href="#map-umbrella" transform={`translate(${x} ${y})`}/><text x={x} y={labelY}>{number}</text></g>)}
             </g>
             <g className="interactive-tents">
-              {tents.map(({ number, x, y, width, height }) => <g key={number} className="map-unit is-disponible" role="button" tabIndex="0" aria-label={`Carpa ${number}: disponible`} onClick={(event) => activate(event, () => show('Carpa', number))} onKeyDown={(event) => activate(event, () => show('Carpa', number))}><rect x={x} y={y} width={width} height={height}/><text x={x + width / 2} y={y + height / 2}>{number}</text></g>)}
+              {tents.map(({ number, x, y, width, height }) => <g key={number} className="map-unit" role="button" tabIndex="0" aria-label={`Carpa ${number} — Consultar disponibilidad`} onClick={(event) => activate(event, () => show('Carpa', number))} onKeyDown={(event) => activate(event, () => show('Carpa', number))}><rect x={x} y={y} width={width} height={height}/><text x={x + width / 2} y={y + height / 2}>{number}</text></g>)}
             </g>
             <g className="map-directions"><text x="28" y="1060">← a Mar del Plata</text><text x="400" y="1060">acceso al Balneario</text><text x="772" y="1060">a Miramar →</text></g>
           </svg>
           </div>
-          <div className="site-map-legend" aria-label="Estados de las unidades"><span><i className="legend-dot is-disponible"/>Libre</span><span><i className="legend-dot is-reservada"/>Reservada</span><span><i className="legend-dot is-ocupada"/>Ocupada</span></div>
+          <p className="site-map-legend">La disponibilidad se confirma por WhatsApp.</p>
           <p className="site-map-status" id="site-map-status" aria-live="polite">{message}</p>
           {consultationUrl && <div className="site-map-consult"><a className="cta" href={consultationUrl} target="_blank" rel="noopener noreferrer">Consultar {selected.type.toLowerCase()} {selected.number} por WhatsApp</a></div>}
         </div>

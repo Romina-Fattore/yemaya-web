@@ -5,7 +5,7 @@ import SiteMap from '../../components/SiteMap';
 import WeatherWidget from '../../components/WeatherWidget';
 
 export const metadata = {
-  title: 'Elegí tu lugar | Yemaya Club de Mar',
+  title: 'Elegí tu lugar',
   description: 'Explorá el croquis de carpas y sombrillas de Yemaya Club de Mar y consultá disponibilidad.'
 };
 

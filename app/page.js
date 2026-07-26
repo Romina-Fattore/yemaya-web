@@ -1,6 +1,7 @@
 import Footer from '../components/Footer';
 import Header from '../components/Header';
 import HeroVideo from '../components/HeroVideo';
+import ProjectedImage from '../components/ProjectedImage';
 import ScrollEffects from '../components/ScrollEffects';
 import WeatherWidget from '../components/WeatherWidget';
 
@@ -39,7 +40,7 @@ export default function Home() {
 
         <section className="home-summer">
           <div className="container imagina">
-            <div className="imagina-photos"><img src="/assets/ChatGPT Image 25 jul 2026, 07_25_34 p.m..png" alt="Salón de Yemaya Club de Mar con vista al mar" loading="lazy" decoding="async"/></div>
+            <ProjectedImage className="imagina-photos" src="/assets/salon-yemaya.jpg" width="1448" height="1086" alt="Salón interior proyectado de Yemaya Club de Mar con vista al mar" loading="lazy" decoding="async"/>
             <div className="imagina-copy">
               <div className="eyebrow">Imaginá tu verano</div>
               <h2 className="section-title">Hay días que se disfrutan sin apuro.</h2>
@@ -53,7 +54,7 @@ export default function Home() {
 
         <section className="home-about" id="quienes">
           <div className="container story">
-            <figure className="story-photo"><img src="/assets/entrada-yemaya-sin-acento.png" alt="Visualización de la renovación proyectada para la entrada de Yemaya Club de Mar" loading="lazy" decoding="async"/><figcaption>Visualización de la renovación proyectada</figcaption></figure>
+            <ProjectedImage className="story-photo" src="/assets/entrada-yemaya-sin-acento.jpg" width="941" height="1672" alt="Entrada y fachada proyectadas de Yemaya Club de Mar" loading="lazy" decoding="async"/>
             <div className="story-card">
               <div className="eyebrow">Quiénes somos</div>
               <h2 className="section-title">Un nuevo capítulo junto al mar.</h2>
@@ -62,6 +63,13 @@ export default function Home() {
               <p>Queremos que Yemaya sea ese lugar al que elegís volver cada verano, donde las familias se encuentran y los recuerdos se construyen temporada tras temporada.</p>
               <p className="signature">Bienvenidos a Yemaya Club de Mar.<br/>Tu verano, tu lugar.</p>
             </div>
+          </div>
+        </section>
+
+        <section className="home-final-cta" aria-labelledby="final-cta-title">
+          <div className="container final-cta-inner">
+            <div><div className="eyebrow">Próxima temporada</div><h2 id="final-cta-title" className="section-title">Tu verano empieza acá.</h2><p>Elegí tu lugar y consultanos disponibilidad para la próxima temporada.</p></div>
+            <div className="final-cta-actions"><a className="cta light" href="/elegi-tu-lugar">Elegí tu lugar</a><a className="cta outline" href={whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a></div>
           </div>
         </section>
       </main>

@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 
 const whatsapp = 'https://wa.me/542291516920?text=Hola%2C%20quiero%20recibir%20informaci%C3%B3n%20sobre%20Yemaya%20Club%20de%20Mar%20y%20las%20reservas%20para%20la%20pr%C3%B3xima%20temporada.';
@@ -30,7 +31,7 @@ export default function Header() {
   return (
     <header ref={headerRef} className={open ? 'menu-is-open' : ''}>
       <div className="container nav">
-        <Link className="brand" href="/"><img src={`${basePath}/assets/logo.jpeg`} alt="Logo Yemaya Club de Mar"/><span>YEMAYA CLUB DE MAR</span></Link>
+        <Link className="brand" href="/"><Image src={`${basePath}/assets/logo-yemaya.jpg`} width="1536" height="1024" decoding="async" alt="Logo Yemaya Club de Mar"/><span>YEMAYA CLUB DE MAR</span></Link>
         <button className="menu-toggle" type="button" aria-label={open ? 'Cerrar menú' : 'Abrir menú'} aria-controls="main-navigation" aria-expanded={open} onClick={() => setOpen((value) => !value)}><span/><span/><span/></button>
         <nav id="main-navigation" className="main-nav">
           <Link href="/servicios" onClick={closeMenu}>Servicios</Link>
