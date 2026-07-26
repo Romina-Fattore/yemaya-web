@@ -39,7 +39,7 @@ export default function Home() {
 
         <section className="home-summer">
           <div className="container imagina">
-            <div className="imagina-photos"><img src="/assets/galeria-mar.jpeg" alt="Rincón de descanso frente a la playa y el mar" loading="lazy" decoding="async"/></div>
+            <div className="imagina-photos"><img src="/assets/ChatGPT Image 25 jul 2026, 07_25_34 p.m..png" alt="Salón de Yemaya Club de Mar con vista al mar" loading="lazy" decoding="async"/></div>
             <div className="imagina-copy">
               <div className="eyebrow">Imaginá tu verano</div>
               <h2 className="section-title">Hay días que se disfrutan sin apuro.</h2>
@@ -53,7 +53,7 @@ export default function Home() {
 
         <section className="home-about" id="quienes">
           <div className="container story">
-            <figure className="story-photo"><img src="/assets/entrada-yemaya-nueva.jpg" alt="Visualización de la renovación proyectada para la entrada de Yemaya Club de Mar" loading="lazy" decoding="async"/><figcaption>Visualización de la renovación proyectada</figcaption></figure>
+            <figure className="story-photo"><img src="/assets/entrada-yemaya-sin-acento.png" alt="Visualización de la renovación proyectada para la entrada de Yemaya Club de Mar" loading="lazy" decoding="async"/><figcaption>Visualización de la renovación proyectada</figcaption></figure>
             <div className="story-card">
               <div className="eyebrow">Quiénes somos</div>
               <h2 className="section-title">Un nuevo capítulo junto al mar.</h2>
